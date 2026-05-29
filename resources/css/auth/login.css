@@ -1,0 +1,255 @@
+/* ================================
+   login.css — Golqi Chicken Login
+   ================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --red:      #e8001c;
+    --white:    #ffffff;
+    --shadow:   0 24px 60px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    padding: 24px;
+}
+
+/* ======= CARD UTAMA ======= */
+.card {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 700px;
+    min-height: 380px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ======= SISI KIRI — FORM (60%) ======= */
+.card-left {
+    flex: 3;
+    background: var(--red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 36px;
+    gap: 14px;
+}
+
+/* ======= FORM ======= */
+.card-left form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ======= JUDUL ======= */
+.login-title {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* ======= ALERT ======= */
+.alert {
+    width: 100%;
+    font-size: 12px;
+    text-align: center;
+    padding: 7px 10px;
+    border-radius: 8px;
+    display: none;
+}
+
+.alert.error {
+    background: rgba(255,255,255,0.15);
+    color: #ffe0e0;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.alert.success {
+    background: rgba(255,255,255,0.2);
+    color: #e0ffe0;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ======= INPUT GROUP ======= */
+.input-group {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: #bbb;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.input-group input {
+    width: 100%;
+    height: 52px;
+    padding: 0 44px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background: var(--white);
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+
+.input-group input::placeholder {
+    color: #bbb;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.4);
+}
+
+.toggle-pw {
+    position: absolute;
+    right: 16px;
+    color: #bbb;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.toggle-pw:hover {
+    color: var(--red);
+}
+
+/* ======= TOMBOL LOGIN ======= */
+.btn-login {
+    width: 65%;
+    height: 50px;
+    background: var(--white);
+    color: var(--red);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+
+.btn-login:active   { transform: scale(0.97); }
+.btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ======= SPINNER ======= */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #e8001c44;
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ======= LUPA PASSWORD ======= */
+.link-forgot {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.link-forgot:hover {
+    color: var(--white);
+}
+
+/* ======= SISI KANAN — LOGO (40%) ======= */
+.card-right {
+    flex: 2;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* Lingkaran logo */
+.logo-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid var(--red);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 40px rgba(232, 0, 28, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-circle:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 55px rgba(232, 0, 28, 0.35);
+}
+
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 540px) {
+    .card { 
+        flex-direction: column;
+        max-width: 360px;
+    }
+
+    .card-left  { padding: 36px 28px; }
+    .card-right { padding: 32px; }
+
+    .logo-circle {
+        width: 150px;
+        height: 150px;
+    }
+}
